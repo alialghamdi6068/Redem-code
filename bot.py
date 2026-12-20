@@ -65,7 +65,7 @@ class BatchView(discord.ui.View):
             return False
         return True
 
-    @discord.ui.button(label="Show batch", style=discord.ButtonStyle.primary, emoji="📋")
+    @discord.ui.button(label="Copy batch", style=discord.ButtonStyle.primary, emoji="📋")
     async def show_batch(self, interaction: discord.Interaction, button: discord.ui.Button):
         text = "\n".join(self.codes)
         # Keep the response under Discord's message limit.
@@ -126,7 +126,7 @@ async def generate(interaction: discord.Interaction, amount: app_commands.Range[
         return
 
     bot.last_used[interaction.user.id] = now
-    codes = [make_test_code() for _ in range(amount)]
+    codes = []\n    seen = set()\n    while len(codes) < amount:\n        candidate = make_test_code()\n        if candidate not in seen:\n            seen.add(candidate)\n            codes.append(candidate)
     save_batch(interaction.user.id, amount)
 
     embed = discord.Embed(
